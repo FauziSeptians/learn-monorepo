@@ -1,27 +1,20 @@
-import { type JSX } from "react";
+import { ReactNode } from "react";
 
-export function Card({
-  className,
-  title,
-  children,
-  href,
-}: {
-  className?: string;
+interface CardProps {
   title: string;
-  children: React.ReactNode;
+  children: ReactNode;
   href: string;
-}): JSX.Element {
+}
+
+export const Card = ({ title, children, href }: CardProps) => {
   return (
-    <a
-      className={className}
-      href={`${href}?utm_source=create-turbo&utm_medium=basic&utm_campaign=create-turbo"`}
-      rel="noopener noreferrer"
-      target="_blank"
-    >
-      <h2>
-        {title} <span>-&gt;</span>
+    <a href={href} className="glass-card" style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}>
+      <h2 style={{ fontSize: '1.25rem', marginBottom: '0.5rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+        {title} <span style={{ transition: 'transform 0.2s' }}>→</span>
       </h2>
-      <p>{children}</p>
+      <p style={{ color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+        {children}
+      </p>
     </a>
   );
-}
+};

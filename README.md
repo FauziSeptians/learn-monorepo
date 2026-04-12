@@ -1,159 +1,46 @@
-# Turborepo starter
+# Aura Microfrontend Ecosystem
 
-This Turborepo starter is maintained by the Turborepo core team.
+Welcome to the **Aura** monorepo, a high-performance microfrontend (MFE) ecosystem built with **Turborepo** and **Next.js Multi-Zones**.
 
-## Using this example
+## 🚀 Architecture Overview
 
-Run the following command:
+This project uses a "Multi-Zone" architecture where multiple Next.js applications are stitched together into a single user experience. 
 
-```sh
-npx create-turbo@latest
+### Apps Structure
+- **Shell (`apps/shell`)**: The entry point. It manages routing and serves as a proxy for all sub-applications.
+- **Marketing (`apps/marketing`)**: A dedicated zone for landing pages, branding, and conversion.
+- **Dashboard (`apps/dashboard`)**: A private, high-interaction zone for user tools and data management.
+
+### Ports Mapping
+| App | Port | Route |
+| :--- | :--- | :--- |
+| **Shell** | `3002` | `/` (Host) |
+| **Marketing** | `3000` | `/marketing` |
+| **Dashboard** | `3001` | `/dashboard` |
+
+## 🛠 Navigation Flow
+
+The ecosystem supports **Bi-directional Navigation**. Every application shares a global `Navbar` component from `packages/ui`. 
+
+1. **Host Discovery**: Access the platform via `http://localhost:3002`.
+2. **Proxying**: When you navigate to `/marketing`, the **Shell** proxies the request to the **Marketing** app running on port 3000.
+3. **Seamless Transition**: Because all apps use the same domain (`localhost:3002`) in your browser and share the same `Navbar`, the transition between ports is completely transparent to the user.
+
+## 📦 Shared Packages
+- **`@repo/ui`**: Contains the shared design system (Navbar, Button, Card) and global CSS variables for Glassmorphism.
+- **`@repo/typescript-config`**: Shared TS configurations.
+- **`@repo/eslint-config`**: Shared linting rules.
+
+## 🚦 Getting Started
+
+To run the entire ecosystem in development mode:
+
+```bash
+npm install
+npm run dev
 ```
 
-## What's inside?
+Turborepo will concurrently start all microfrontends. You can verify the routing by clicking the links in the top navigation bar.
 
-This Turborepo includes the following packages/apps:
-
-### Apps and Packages
-
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `eslint-config-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
-
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
-
-### Utilities
-
-This Turborepo has some additional tools already setup for you:
-
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
-
-### Build
-
-To build all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo build
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo build
-yarn dlx turbo build
-pnpm exec turbo build
-```
-
-You can build a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo build --filter=docs
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo build --filter=docs
-yarn exec turbo build --filter=docs
-pnpm exec turbo build --filter=docs
-```
-
-### Develop
-
-To develop all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo dev
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo dev
-yarn exec turbo dev
-pnpm exec turbo dev
-```
-
-You can develop a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo dev --filter=web
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo dev --filter=web
-yarn exec turbo dev --filter=web
-pnpm exec turbo dev --filter=web
-```
-
-### Remote Caching
-
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
-
-Turborepo can use a technique known as [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
-
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo login
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo login
-yarn exec turbo login
-pnpm exec turbo login
-```
-
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
-
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo link
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo link
-yarn exec turbo link
-pnpm exec turbo link
-```
-
-## Useful Links
-
-Learn more about the power of Turborepo:
-
-- [Tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.dev/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.dev/docs/reference/configuration)
-- [CLI Usage](https://turborepo.dev/docs/reference/command-line-reference)
+## 💎 Design System
+The project uses a premium **Glassmorphic** design system defined in `packages/ui/src/styles.css`. This system provides consistency in blurring, borders, and smooth transitions across independent applications.
