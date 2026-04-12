@@ -1,22 +1,26 @@
 /** @type {import('next').NextConfig} */
+
+const MARKETING_ORIGIN = process.env.MARKETING_ORIGIN || 'http://localhost:3000';
+const DASHBOARD_ORIGIN = process.env.DASHBOARD_ORIGIN || 'http://localhost:3001';
+
 const nextConfig = {
   async rewrites() {
     return [
       {
         source: '/marketing',
-        destination: 'http://localhost:3000/marketing',
+        destination: `${MARKETING_ORIGIN}/marketing`,
       },
       {
         source: '/marketing/:path*',
-        destination: 'http://localhost:3000/marketing/:path*',
+        destination: `${MARKETING_ORIGIN}/marketing/:path*`,
       },
       {
         source: '/dashboard',
-        destination: 'http://localhost:3001/dashboard',
+        destination: `${DASHBOARD_ORIGIN}/dashboard`,
       },
       {
         source: '/dashboard/:path*',
-        destination: 'http://localhost:3001/dashboard/:path*',
+        destination: `${DASHBOARD_ORIGIN}/dashboard/:path*`,
       },
     ]
   },
