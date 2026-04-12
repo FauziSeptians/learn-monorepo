@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --primary: #6366f1;
+    --primary-hover: #4f46e5;
+    --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+  }
+
+  body {
+    @apply bg-aura-gradient text-text-primary min-h-screen antialiased;
+    font-family: 'Outfit', sans-serif;
+  }
+}
+
+@layer components {
+  .btn-premium {
+    @apply bg-primary text-white px-6 py-3 rounded-xl font-semibold cursor-pointer transition-all shadow-[0_4px_12px_rgba(99,102,241,0.3)] hover:bg-primary-hover hover:-translate-y-0.5 hover:shadow-[0_6px_16px_rgba(99,102,241,0.4)];
+  }
+
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-glass border border-white/10 rounded-2xl p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.8)] transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:bg-white/[0.08];
+  }
+
+  .nav-glass {
+    @apply sticky top-0 z-50 bg-slate-900/70 backdrop-blur-glass border-b border-white/10 px-8 py-4 flex justify-between items-center;
+  }
+}

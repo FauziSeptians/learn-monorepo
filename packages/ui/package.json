@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "exports": {
-    "./styles.css": "./src/styles.css",
+    "./globals.css": "./src/globals.css",
     "./navbar": "./src/navbar.tsx",
     "./*": "./src/*.tsx"
   },
@@ -22,7 +22,11 @@
     "typescript": "5.9.2"
   },
   "dependencies": {
+    "@repo/tailwind-config": "*",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.5.1",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "tailwindcss": "3.4.17"
   }
 }

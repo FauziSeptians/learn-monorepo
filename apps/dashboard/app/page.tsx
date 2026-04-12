@@ -10,11 +10,11 @@ export default function Page() {
           <p style={{ color: 'var(--text-secondary)' }}>DASHBOARD ZONE PORT 3001 • Here is what's happening today.</p>
         </div>
         <Button appName="dashboard">Create New Report</Button>
-      </header>
+      </header >
 
-      <div style={{ 
-        display: 'grid', 
-        gridTemplateColumns: 'repeat(3, 1fr)', 
+      <div style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(3, 1fr)',
         gap: '2rem',
         marginBottom: '3rem'
       }}>
@@ -38,14 +38,14 @@ export default function Page() {
       <h2 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '1.5rem' }}>Management Tools</h2>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '2rem' }}>
         <Card title="Database Explorer" href="#">
-          Browse and manage your raw data across all connected nodes 
+          Browse and manage your raw data across all connected nodes
           in real-time.
         </Card>
         <Card title="User Permissions" href="#">
-          Control granular access levels for your team members and 
+          Control granular access levels for your team members and
           external collaborators.
         </Card>
       </div>
-    </div>
+    </div >
   );
 }

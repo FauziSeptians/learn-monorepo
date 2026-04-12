@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Navbar } from "@repo/ui/navbar";
-import "@repo/ui/styles.css";
+import "@repo/ui/globals.css";
 
 export const metadata: Metadata = {
   title: "Marketing | Aura",
